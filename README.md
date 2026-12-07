@@ -41,5 +41,7 @@ GitHub may also withhold Actions secrets for fork or Dependabot PRs.
 
 If any secret is missing, the check warns and falls back to matching the key
 pattern without contacting Jira. With all secrets available, an unsuccessful
-Jira API response fails the check. If a bot PR includes a key, a failed lookup
+Jira API response fails the check. On failure it also calls `/rest/api/3/myself`
+so the status says whether the credentials were rejected (replace the expired
+`JIRA_TOKEN`; pick a long expiry) or the issue itself is unreadable. If a bot PR includes a key, a failed lookup
 can also fail that PR despite the ticket-requirement exemption.

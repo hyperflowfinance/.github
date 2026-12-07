@@ -60,7 +60,12 @@ jobs:
                   const statusCategory = issue.fields?.status?.statusCategory?.key;
                   validJiraIssue = statusCategory !== "done";
                 } else {
-                  errors.push(`Jira issue could not be validated (API status: ${res.status}).`);
+                  // Jira answers 404 for unreadable issues; /myself tells bad credentials apart.
+                  const me = await fetch(`${jiraBase}/rest/api/3/myself`, { headers: { Authorization: `Basic ${auth}`, Accept: "application/json" } });
+                  core.info(`Jira /myself status: ${me.status}`);
+                  errors.push(me.ok
+                    ? `Jira issue ${jiraMatch[0]} not found or not readable by JIRA_USER (API status: ${res.status}).`
+                    : `Jira credentials rejected (/myself: ${me.status}); org JIRA_TOKEN is likely expired or revoked.`);
                 }
               }
             }
