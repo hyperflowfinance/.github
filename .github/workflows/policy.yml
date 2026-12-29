@@ -18,7 +18,7 @@ permissions:
 jobs:
   policy:
     name: Policy
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
 
     steps:
       - name: Run PR policy and publish stable status
