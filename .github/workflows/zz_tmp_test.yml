@@ -1,5 +1,0 @@
-name: tmp refusal test
-on: pull_request
-jobs:
-  call:
-    uses: ./.github/workflows/policy.yml
