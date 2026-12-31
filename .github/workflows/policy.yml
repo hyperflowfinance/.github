@@ -18,6 +18,9 @@ permissions:
 jobs:
   policy:
     name: Policy
+    # Off: the pr-policy app now posts hyperflow/pr-policy. A second post from Actions overrides it
+    # and the org ruleset (app-only) then blocks the merge.
+    if: false
     runs-on: ubuntu-slim
 
     steps:
